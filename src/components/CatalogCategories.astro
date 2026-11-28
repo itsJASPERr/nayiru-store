@@ -1,0 +1,23 @@
+---
+import CatalogCategoryIcon from "./CatalogCategoryIcon.astro";
+import { categoryInfo, type Category } from "../lib/categories";
+import { catalogPagePath } from "../lib/catalog-pagination";
+import { sitePath } from "../lib/site";
+
+interface Props { categories: Category[]; compact?: boolean; }
+const { categories, compact = false } = Astro.props;
+const shop = sitePath(catalogPagePath());
+const filters = [
+  { id: "" as const, label: "Todas las piezas" },
+  ...categories.map((id) => ({ id, label: categoryInfo[id].label })),
+];
+---
+
+<nav class:list={["nayiru-filter-nav", compact && "nayiru-filter-nav-compact"]} aria-label="Categorías del catálogo">
+  {filters.map(({ id, label }) => (
+    <a data-filter={id} href={id ? `${shop}?collection=${id}` : shop} aria-current={id ? undefined : "true"}>
+      {!compact && <CatalogCategoryIcon category={id} />}
+      <span>{label}</span>
+    </a>
+  ))}
+</nav>

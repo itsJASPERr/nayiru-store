@@ -1,0 +1,16 @@
+---
+import type { GetStaticPaths } from "astro";
+import ShopCatalog from "../../../../components/ShopCatalog.astro";
+import { getCatalog } from "../../../../lib/catalog";
+import { catalogPageCount } from "../../../../lib/catalog-pagination";
+
+export const getStaticPaths = (async () => {
+  const catalog = await getCatalog();
+  return Array.from({ length: catalogPageCount(catalog.items.length) - 1 }, (_, index) => {
+    const page = index + 2;
+    return { params: { page: String(page) }, props: { ...catalog, page } };
+  });
+}) satisfies GetStaticPaths;
+---
+
+<ShopCatalog {...Astro.props} />

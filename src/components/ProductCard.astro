@@ -1,0 +1,24 @@
+---
+import type { CatalogCard } from "../lib/catalog-card";
+
+interface Props { card?: CatalogCard; }
+const { card } = Astro.props;
+---
+
+<li>
+  <a class="nayiru-card" href={card?.href}>
+    <div class:list={["nayiru-card-photo", !card?.image && "nayiru-photo-missing"]}>
+      <img src={card?.image} hidden={!card?.image} alt="" loading="lazy" decoding="async" />
+      <span data-card-no-photo hidden={!!card?.image}>Sin fotografía</span>
+    </div>
+    <div class="nayiru-card-copy">
+      <h3>{card?.title}</h3>
+      <p class="nayiru-card-category">{card?.categoryLabel}</p>
+      <p class="nayiru-card-price" hidden={card?.price === undefined}>
+        <span data-card-amount>{card?.price}</span>
+        <span class="nayiru-stock" hidden={!card?.soldOut}>Sin stock</span>
+      </p>
+      <span class="nayiru-card-link">Ver detalles</span>
+    </div>
+  </a>
+</li>
