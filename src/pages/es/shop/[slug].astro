@@ -56,7 +56,7 @@ const breadcrumb = {
             {item.sold_out && <span class="nayiru-stock">Sin stock</span>}
           </p>
         )}
-        <a class="nayiru-button nayiru-button-search" href={whatsappHref(item.title)}>
+        <a class="nayiru-button nayiru-button-search" href={whatsappHref({ title: item.title, path: canonicalPath })}>
           {item.sold_out ? "Consultar reposición por WhatsApp" : "Consultar por WhatsApp"}
         </a>
         {hasDetails && (
