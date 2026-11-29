@@ -1,10 +1,12 @@
 {
   "slug": "rape-menta",
   "state": "published",
-  "title": "Rapé Menta · 20 g",
+  "title": "Rapé Menta · 15 g",
   "category": "medicinas",
-  "description": "Rapé Menta en presentación de 20 g.",
+  "description": "Mezcla fuerte y refrescante con menta. En la tradición Nukini, su frescura se vincula con la intención de encontrar claridad y orden mental.",
   "origin": "Comunidad Nukini, Acre, Brasil",
-  "price_ars": 35000,
+  "price_ars": 26500,
+  "image": "/products/rape-menta-15g.webp",
+  "image_alt": "Frasco tubular de Rapé Menta de 15 g apoyado sobre su tapa negra",
   "position": 520
 }
