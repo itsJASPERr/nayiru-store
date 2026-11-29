@@ -1,10 +1,12 @@
 {
   "slug": "rape-cacao",
   "state": "published",
-  "title": "Rapé Cacao · 20 g",
+  "title": "Rapé Cacao · 15 g",
   "category": "medicinas",
-  "description": "Rapé Cacao en presentación de 20 g.",
+  "description": "Mezcla de intensidad media a fuerte, con una nota de cacao entre dulce y amarga.",
   "origin": "Comunidad Nukini, Acre, Brasil",
-  "price_ars": 35000,
+  "price_ars": 26500,
+  "image": "/products/rape-cacao-15g.webp",
+  "image_alt": "Frasco tubular de Rapé Cacao de 15 g apoyado sobre su tapa negra",
   "position": 540
 }

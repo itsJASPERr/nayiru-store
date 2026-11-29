@@ -1,9 +1,11 @@
 {
   "slug": "sananga",
   "state": "published",
-  "title": "Sananga",
+  "title": "Sananga · 5 mL",
   "category": "medicinas",
-  "description": "Hecho y rezado por el Pueblo Nukini en la selva brasileña",
-  "price_ars": 10000,
+  "description": "Hecho y rezado por el Pueblo Nukini en la selva brasileña. Presentación de 5 mL.",
+  "price_ars": 20000,
+  "image": "/products/sananga-5ml.webp",
+  "image_alt": "Frasco gotero ámbar de Sananga de 5 mL con etiqueta color marfil",
   "position": 440
 }

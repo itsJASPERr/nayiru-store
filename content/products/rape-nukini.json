@@ -1,10 +1,13 @@
 {
   "slug": "rape-nukini",
   "state": "published",
-  "title": "Rapé Nukini · 20 g",
+  "title": "Rapé Nukini · 15 g",
   "category": "medicinas",
-  "description": "Rapé Nukini en presentación de 20 g.",
+  "description": "Mezcla principal de la comunidad Nukini. En su tradición, se asocia con la fuerza y la protección.",
+  "story": "Los pajés y caciques Nukini reservan los detalles de las mezclas. La planta principal distingue cada variedad y la intención del trabajo orienta la elección del rapé.",
   "origin": "Comunidad Nukini, Acre, Brasil",
-  "price_ars": 35000,
+  "price_ars": 26500,
+  "image": "/products/rape-nukini-15g.webp",
+  "image_alt": "Frasco tubular de Rapé Nukini de 15 g apoyado sobre su tapa negra",
   "position": 530
 }
