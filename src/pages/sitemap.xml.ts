@@ -10,7 +10,7 @@ export const GET: APIRoute = async () => {
   const scopes = catalogFilters(items).filter(({ count }) => count > 0).flatMap((scope) =>
     Array.from({ length: catalogPageCount(scope.count) }, (_, index) => catalogPagePath(index + 1, scope)),
   );
-  const routes = ["/", ...pages, ...scopes, emberaStoryPath, ...items.map(({ slug }) => productPath(slug))];
+  const routes = ["/", ...pages, ...scopes, emberaStoryPath, ...items.map(productPath)];
   const entries = routes.map((route) => `  <url><loc>${siteUrl(route)}</loc></url>`);
   const sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',

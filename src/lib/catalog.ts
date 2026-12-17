@@ -1,6 +1,7 @@
 import { getCollection, type CollectionEntry } from "astro:content";
 import { catalogFacets, catalogLabelId, matchesCatalogScope, type CatalogFilter, type CatalogScope } from "./catalog-navigation";
 import { categoryIds, categoryInfo, collections } from "./categories";
+import { productPath } from "./site";
 
 export type Product = CollectionEntry<"products">["data"];
 
@@ -17,6 +18,12 @@ export async function getCatalog() {
   const published = entries.filter((item) => item.state === "published");
   const editorial = published.length === 0;
   const items = editorial ? entries.filter((item) => item.state === "editorial") : published;
+  const paths = new Set<string>();
+  for (const item of items) {
+    const path = productPath(item);
+    if (paths.has(path)) throw new Error(`Duplicate product URL: ${path}`);
+    paths.add(path);
+  }
   items.sort((first, second) =>
     first.position - second.position || first.title.localeCompare(second.title, "es"),
   );

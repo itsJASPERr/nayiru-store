@@ -18,7 +18,7 @@ export interface CatalogSearchEntry extends CatalogCard, ReturnType<typeof catal
 
 export function catalogCard(item: Product): CatalogCard {
   return {
-    href: sitePath(productPath(item.slug)),
+    href: sitePath(productPath(item)),
     title: item.title,
     categoryLabel: categoryInfo[item.category].label,
     image: item.image ? sitePath(item.image) : undefined,
