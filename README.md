@@ -1,6 +1,19 @@
 # NAYIRU
 
-Catálogo artesanal en español, generado con Astro. Las fichas y fotos públicas se generan desde el repositorio. La búsqueda, los filtros y el orden funcionan en el navegador. Las consultas abren WhatsApp al +54 353 656 9598. Cada ficha incluye su nombre en el mensaje sugerido.
+Catálogo artesanal en español, generado con Astro. Las fichas y fotos públicas se generan desde el repositorio. Las consultas abren WhatsApp al +54 353 656 9598. Cada ficha incluye su nombre en el mensaje sugerido.
+
+## URLs del catálogo
+
+| Vista | Ejemplo |
+| --- | --- |
+| Catálogo | `/es/shop/` |
+| Categoría | `/es/shop/categoria/pulseras/` |
+| Colección | `/es/shop/coleccion/joyeria/` |
+| Etiqueta o material | `/es/shop/etiqueta/mostacillas/` |
+| Página de una vista | `/es/shop/coleccion/joyeria/pagina/2/` |
+| Ficha de producto | `/es/shop/rape-samsara-20g/` |
+
+Cada vista se publica con hasta 20 piezas por página. La búsqueda (`q`) y el orden (`sort`) viajan en la URL y se aplican en el navegador. Los enlaces anteriores con `?collection=` siguen abriendo la colección o categoría correspondiente.
 
 ## Desarrollo
 

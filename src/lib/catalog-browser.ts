@@ -1,10 +1,20 @@
 import type { CatalogSearchEntry } from "./catalog-card";
+import { matchesCatalogScope, normalizeCatalogText, type CatalogScope } from "./catalog-navigation";
 import { catalogPageCount, catalogPageItems, catalogPagePath, catalogResultLabel } from "./catalog-pagination";
-import { collections } from "./categories";
 import { sitePath } from "./site";
 
-function normalize(text: string) {
-  return text.normalize("NFD").replace(/\p{M}/gu, "").toLocaleLowerCase("es");
+function scopeFrom(element: HTMLElement): CatalogScope | undefined {
+  const { kind, filterId } = element.dataset;
+  if (!filterId || (kind !== "categoria" && kind !== "coleccion" && kind !== "etiqueta")) return undefined;
+  return { kind, id: filterId };
+}
+
+function pageUrl(page: number, scope: CatalogScope | undefined, text: string, order: string) {
+  const url = new URL(sitePath(catalogPagePath(page, scope)), location.origin);
+  if (text) url.searchParams.set("q", text);
+  if (order !== "best") url.searchParams.set("sort", order);
+  url.hash = "catalogo";
+  return url;
 }
 
 function productNode(template: HTMLTemplateElement, item: CatalogSearchEntry) {
@@ -26,7 +36,7 @@ function productNode(template: HTMLTemplateElement, item: CatalogSearchEntry) {
   return fragment;
 }
 
-export function initCatalog() {
+export async function initCatalog() {
   const catalog = document.querySelector<HTMLElement>("[data-catalog]");
   const form = catalog?.querySelector("form");
   const search = form?.querySelector<HTMLInputElement>("[name=q]");
@@ -41,146 +51,83 @@ export function initCatalog() {
   const previous = pagination?.querySelector<HTMLAnchorElement>("[data-page-previous]");
   const next = pagination?.querySelector<HTMLAnchorElement>("[data-page-next]");
   const label = pagination?.querySelector("[data-page-label]");
-  const title = document.querySelector("[data-catalog-title]");
   const indexUrl = catalog?.dataset.indexUrl;
   if (!catalog || !form || !search || !sort || !grid || !template || !count || !empty || !error || !clear
-      || !pagination || !previous || !next || !label || !title || !indexUrl) return;
+      || !pagination || !previous || !next || !label || !indexUrl) return;
 
-  const nativePage = Number(catalog.dataset.page);
-  const nativeTotal = Number(catalog.dataset.total);
-  const nativeCards = [...grid.children];
-  const filters = [...catalog.querySelectorAll<HTMLAnchorElement>("[data-filter]")];
-  const sortValues = new Set([...sort.options].map(({ value }) => value));
-  let catalogIndex: Promise<CatalogSearchEntry[]> | undefined;
-  let renderVersion = 0;
+  const scope = scopeFrom(catalog);
+  const page = Number(catalog.dataset.page);
+  const query = new URLSearchParams(location.search);
+  const text = (query.get("q") ?? "").trim().slice(0, search.maxLength);
+  const requestedSort = query.get("sort");
+  const order = requestedSort === "title-asc" || requestedSort === "title-desc" ? requestedSort : "best";
+  const filters = [...catalog.querySelectorAll<HTMLAnchorElement>("[data-catalog-filter]")];
 
-  const getIndex = () => catalogIndex ??= fetch(indexUrl)
-    .then((response) => {
-      if (!response.ok) throw new Error("Catalog index unavailable");
-      return response.json() as Promise<CatalogSearchEntry[]>;
-    })
-    .catch((reason: unknown) => {
-      catalogIndex = undefined;
-      throw reason;
-    });
+  // Existing shared links used one query parameter for both collections and categories.
+  const legacyFilter = query.get("collection");
+  if (!scope && legacyFilter) {
+    const links = filters.filter((link) => link.dataset.filterId === legacyFilter);
+    const target = links.find((link) => link.dataset.kind === "coleccion")
+      ?? links.find((link) => link.dataset.kind === "categoria");
+    if (target) {
+      location.replace(pageUrl(Math.min(page, Number(target.dataset.pages)), scopeFrom(target), text, order));
+      return;
+    }
+  }
 
-  const pageUrl = (page: number, text: string, category: string, order: string) => {
-    const url = new URL(sitePath(catalogPagePath(page)), location.origin);
-    if (text) url.searchParams.set("q", text);
-    if (category) url.searchParams.set("collection", category);
-    if (order !== "best") url.searchParams.set("sort", order);
-    return url;
-  };
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    location.assign(pageUrl(1, scope, search.value.trim().slice(0, search.maxLength), sort.value));
+  });
+  sort.addEventListener("change", () => form.requestSubmit());
 
-  const render = async () => {
-    const version = ++renderVersion;
-    const query = new URLSearchParams(location.search);
-    const text = (query.get("q") ?? "").trim().slice(0, 120);
-    const category = query.get("collection") ?? "";
-    const requestedSort = query.get("sort") ?? "best";
-    const order = sortValues.has(requestedSort) ? requestedSort : "best";
-    const requestedPage = Number(location.pathname.match(/\/pagina\/(\d+)\/?$/)?.[1] ?? 1);
-    const filtered = !!(text || category || order !== "best");
+  search.value = text;
+  sort.value = order;
+  clear.hidden = !scope && !text && order === "best";
+  if (!text && order === "best") return;
 
-    search.value = text;
-    sort.value = order;
-    title.textContent = collections.find(({ id }) => id === category)?.label ?? "Colección NAYIRU";
-    clear.hidden = !filtered;
-    error.hidden = true;
-    for (const filter of filters) {
-      const selected = filter.dataset.filter ?? "";
-      if (selected === category) filter.setAttribute("aria-current", "true");
-      else filter.removeAttribute("aria-current");
-      filter.href = pageUrl(1, text, selected, order).href;
+  for (const link of filters) link.href = pageUrl(1, scopeFrom(link), text, order).href;
+  grid.setAttribute("aria-busy", "true");
+  grid.style.visibility = "hidden";
+  pagination.hidden = true;
+  empty.hidden = true;
+  count.textContent = "Cargando piezas…";
+  try {
+    const response = await fetch(indexUrl);
+    if (!response.ok) throw new Error("Catalog index unavailable");
+    const entries = await response.json() as CatalogSearchEntry[];
+    const words = normalizeCatalogText(text).split(/\s+/).filter(Boolean);
+    const matches = entries.filter((item) =>
+      matchesCatalogScope(item, scope) && words.every((word) => item.search.includes(word)),
+    );
+    if (order !== "best") {
+      const direction = order === "title-desc" ? -1 : 1;
+      matches.sort((first, second) => direction * first.title.localeCompare(second.title, "es"));
+    }
+    const pages = catalogPageCount(matches.length);
+    if (page > pages) {
+      location.replace(pageUrl(pages, scope, text, order));
+      return;
     }
 
-    let total = nativeTotal;
-    let page = nativePage;
-    if (filtered || requestedPage !== nativePage) {
-      grid.setAttribute("aria-busy", "true");
-      grid.hidden = true;
-      pagination.hidden = true;
-      empty.hidden = true;
-      count.textContent = "Cargando piezas…";
-      try {
-        const entries = await getIndex();
-        if (version !== renderVersion) return;
-        const words = normalize(text).split(/\s+/).filter(Boolean);
-        const matches = entries.filter((item) =>
-          (!category || category === item.category || category === item.collection)
-            && words.every((word) => item.search.includes(word)),
-        );
-        if (order !== "best") {
-          const direction = order === "title-desc" ? -1 : 1;
-          matches.sort((first, second) => direction * first.title.localeCompare(second.title, "es"));
-        }
-        total = matches.length;
-        page = Math.min(requestedPage, catalogPageCount(total));
-        grid.replaceChildren(...catalogPageItems(matches, page).map((item) => productNode(template, item)));
-      } catch {
-        if (version !== renderVersion) return;
-        grid.removeAttribute("aria-busy");
-        count.textContent = "";
-        error.hidden = false;
-        return;
-      }
-    } else if (grid.firstElementChild !== nativeCards[0]) {
-      grid.replaceChildren(...nativeCards);
-    }
-
-    if (page !== requestedPage) {
-      const url = pageUrl(page, text, category, order);
-      url.hash = location.hash;
-      history.replaceState(null, "", url);
-    }
-
-    grid.removeAttribute("aria-busy");
-    grid.hidden = total === 0;
-    empty.hidden = total !== 0;
-    count.textContent = catalogResultLabel(total, page, text);
-    const pages = catalogPageCount(total);
+    grid.replaceChildren(...catalogPageItems(matches, page).map((item) => productNode(template, item)));
+    grid.hidden = matches.length === 0;
+    empty.hidden = matches.length !== 0;
+    count.textContent = catalogResultLabel(matches.length, page, text);
     pagination.hidden = pages <= 1;
-    label.textContent = "Página " + page + " de " + pages;
+    label.textContent = `Página ${page} de ${pages}`;
     previous.hidden = page <= 1;
     next.hidden = page >= pages;
     for (const [link, destination] of [[previous, page - 1], [next, page + 1]] as const) {
       if (link.hidden) link.removeAttribute("href");
-      else link.href = pageUrl(destination, text, category, order).href + "#catalogo";
+      else link.href = pageUrl(destination, scope, text, order).href;
     }
-  };
-
-  const navigate = async (url: URL, focus = false) => {
-    if (!url.search && url.pathname !== sitePath(catalogPagePath(nativePage))) {
-      url.hash = "catalogo";
-      location.assign(url);
-      return;
-    }
-    if (url.href !== location.href) history.pushState(null, "", url);
-    const pending = render();
-    const version = renderVersion;
-    await pending;
-    if (version !== renderVersion) return;
-    if (focus) catalog.focus({ preventScroll: true });
-    catalog.scrollIntoView({ block: "start", behavior: "instant" });
-  };
-
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const category = new URLSearchParams(location.search).get("collection") ?? "";
-    void navigate(pageUrl(1, search.value.trim().slice(0, 120), category, sort.value));
-  });
-
-  for (const link of [...filters, clear, previous, next]) {
-    link.addEventListener("click", (event) => {
-      if (!link.hasAttribute("href") || event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
-      const url = new URL(link.href);
-      const paging = link === previous || link === next;
-      if (paging && !url.search) return;
-      event.preventDefault();
-      void navigate(url, paging);
-    });
+  } catch {
+    grid.hidden = true;
+    count.textContent = "";
+    error.hidden = false;
+  } finally {
+    grid.removeAttribute("aria-busy");
+    grid.style.removeProperty("visibility");
   }
-
-  window.addEventListener("popstate", () => void render());
-  void render();
 }

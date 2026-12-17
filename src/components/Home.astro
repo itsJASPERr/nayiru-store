@@ -2,6 +2,7 @@
 import BrandLogo from "./BrandLogo.astro";
 import ProductGrid from "./ProductGrid.astro";
 import { getCatalog } from "../lib/catalog";
+import { catalogPagePath } from "../lib/catalog-pagination";
 import { categoryInfo, collections } from "../lib/categories";
 import { sitePath, whatsappHref } from "../lib/site";
 
@@ -35,7 +36,7 @@ const activeCollections = collections.flatMap((collection) => {
     <ul class="nayiru-collections">
       {activeCollections.map(({ id, label, image }) => (
         <li>
-          <a href={`${shop}?collection=${id}`}>
+          <a href={sitePath(catalogPagePath(1, { kind: "coleccion", id }))}>
             <img src={sitePath(image)} width="48" height="48" alt="" loading="lazy" />
             <span>{label}</span>
           </a>

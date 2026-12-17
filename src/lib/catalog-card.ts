@@ -1,5 +1,6 @@
 import type { Product } from "./catalog";
-import { categoryInfo, type Category } from "./categories";
+import type { catalogFacets } from "./catalog-navigation";
+import { categoryInfo } from "./categories";
 import { formatPrice, productPath, sitePath } from "./site";
 
 export interface CatalogCard {
@@ -11,9 +12,7 @@ export interface CatalogCard {
   soldOut: boolean;
 }
 
-export interface CatalogSearchEntry extends CatalogCard {
-  category: Category;
-  collection: string;
+export interface CatalogSearchEntry extends CatalogCard, ReturnType<typeof catalogFacets> {
   search: string;
 }
 

@@ -1,0 +1,21 @@
+---
+import type { GetStaticPaths } from "astro";
+import ShopCatalog from "../../../../../components/ShopCatalog.astro";
+import { catalogFilters, getCatalog } from "../../../../../lib/catalog";
+import { catalogPageCount } from "../../../../../lib/catalog-pagination";
+
+export const getStaticPaths = (async () => {
+  const catalog = await getCatalog();
+  return catalogFilters(catalog.items).flatMap((scope) =>
+    Array.from({ length: catalogPageCount(scope.count) }, (_, index) => {
+      const page = index + 1;
+      return {
+        params: { scope: scope.kind, id: scope.id, pagination: page === 1 ? undefined : `pagina/${page}` },
+        props: { ...catalog, scope, page },
+      };
+    }),
+  );
+}) satisfies GetStaticPaths;
+---
+
+<ShopCatalog {...Astro.props} />
