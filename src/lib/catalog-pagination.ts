@@ -1,7 +1,10 @@
+import type { CatalogScope } from "./catalog-navigation";
+
 export const catalogPageSize = 20;
 
-export function catalogPagePath(page = 1) {
-  return page === 1 ? "/es/shop/" : `/es/shop/pagina/${page}/`;
+export function catalogPagePath(page = 1, scope?: CatalogScope) {
+  const base = scope ? `/es/shop/${scope.kind}/${encodeURIComponent(scope.id)}/` : "/es/shop/";
+  return page === 1 ? base : `${base}pagina/${page}/`;
 }
 
 export function catalogPageCount(products: number) {

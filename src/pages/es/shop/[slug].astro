@@ -3,6 +3,8 @@ import type { GetStaticPaths } from "astro";
 import ProductGrid from "../../../components/ProductGrid.astro";
 import Storefront from "../../../layouts/Storefront.astro";
 import { getCatalog, relatedProducts } from "../../../lib/catalog";
+import { catalogLabelId } from "../../../lib/catalog-navigation";
+import { catalogPagePath } from "../../../lib/catalog-pagination";
 import { categoryInfo } from "../../../lib/categories";
 import { emberaProductSlugs, emberaStoryPath } from "../../../lib/embera";
 import { formatPrice, productPath, sitePath, siteUrl, whatsappHref } from "../../../lib/site";
@@ -17,8 +19,13 @@ export const getStaticPaths = (async () => {
 
 const { item, related } = Astro.props;
 const editorial = item.state === "editorial";
-const hasDetails = item.story || item.origin || item.materials.length > 0;
+const hasDetails = item.story || item.origin || item.materials.length > 0 || item.tags.length > 0;
 const canonicalPath = productPath(item.slug);
+const categoryHref = sitePath(catalogPagePath(1, { kind: "categoria", id: item.category }));
+const labelHref = (label: string) => {
+  const id = catalogLabelId(label);
+  return id ? sitePath(catalogPagePath(1, { kind: "etiqueta", id })) : undefined;
+};
 const breadcrumb = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
@@ -38,7 +45,7 @@ const breadcrumb = {
   structuredData={breadcrumb}
 >
   <div class="nayiru-container nayiru-product">
-    <a class="nayiru-text-link nayiru-back" href={sitePath("/es/shop/")}>Volver a la tienda</a>
+    <a class="nayiru-text-link nayiru-back" data-back-to-catalog href={sitePath(catalogPagePath())}>Volver a la tienda</a>
     <article class:list={["nayiru-product-layout", !item.image && "nayiru-product-without-photo"]}>
       {item.image && (
         <div class="nayiru-product-photo">
@@ -46,7 +53,7 @@ const breadcrumb = {
         </div>
       )}
       <div class="nayiru-product-copy">
-        <p class="nayiru-kicker">{categoryInfo[item.category].label}</p>
+        <p class="nayiru-kicker"><a href={categoryHref}>{categoryInfo[item.category].label}</a></p>
         <h1>{item.title}</h1>
         <p class="nayiru-product-intro">{item.description}</p>
         {editorial && <p class="nayiru-preview-note">Pieza de referencia del diseño original.</p>}
@@ -63,10 +70,19 @@ const breadcrumb = {
           <section class="nayiru-product-story">
             <h2>{editorial ? "La pieza de cerca" : "Historia de la pieza"}</h2>
             {item.story && <p>{item.story}</p>}
-            {(item.origin || item.materials.length > 0) && (
+            {(item.origin || item.materials.length > 0 || item.tags.length > 0) && (
               <dl>
                 {item.origin && <div><dt>Origen</dt><dd>{item.origin}</dd></div>}
-                {item.materials.length > 0 && <div><dt>Materiales</dt><dd>{item.materials.join(", ")}</dd></div>}
+                {item.materials.length > 0 && (
+                  <div><dt>Materiales</dt><dd>{item.materials.map((label, index) => (
+                    <>{index > 0 && ", "}<a class="nayiru-text-link" href={labelHref(label)}>{label}</a></>
+                  ))}</dd></div>
+                )}
+                {item.tags.length > 0 && (
+                  <div><dt>Etiquetas</dt><dd>{item.tags.map((label, index) => (
+                    <>{index > 0 && ", "}<a class="nayiru-text-link" href={labelHref(label)}>{label}</a></>
+                  ))}</dd></div>
+                )}
               </dl>
             )}
           </section>
@@ -84,4 +100,16 @@ const breadcrumb = {
       </section>
     )}
   </div>
+  <script>
+    import { catalogProductHref, catalogReturnPath } from "../../../lib/catalog-navigation";
+    const back = document.querySelector<HTMLAnchorElement>("[data-back-to-catalog]");
+    const from = new URLSearchParams(location.search).get("desde");
+    const catalogPath = catalogReturnPath(from, location.origin) ?? catalogReturnPath(document.referrer, location.origin);
+    if (back && catalogPath) {
+      back.href = catalogPath + "#catalogo";
+      for (const related of document.querySelectorAll<HTMLAnchorElement>(".nayiru-related .nayiru-card")) {
+        related.href = catalogProductHref(related.pathname, catalogPath);
+      }
+    }
+  </script>
 </Storefront>
