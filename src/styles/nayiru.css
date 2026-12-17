@@ -424,7 +424,15 @@
   max-height: 100dvh;
   overflow-y: auto;
   padding: var(--space-8) var(--space-4);
-  scrollbar-width: thin;
+  scrollbar-width: none;
+}
+
+.nayiru-catalog-categories::-webkit-scrollbar { display: none; }
+.nayiru-catalog-categories:focus-visible { outline-offset: -2px; }
+
+@media (forced-colors: active) {
+  .nayiru-catalog-categories { scrollbar-width: auto; }
+  .nayiru-catalog-categories::-webkit-scrollbar { display: revert; }
 }
 
 .nayiru-catalog-sidebar h2 {

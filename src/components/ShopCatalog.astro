@@ -53,8 +53,8 @@ const pageHref = (n: number) => sitePath(catalogPagePath(n, scope)) + "#catalogo
   <div class="nayiru-container nayiru-catalog" id="catalogo" tabindex="-1" data-catalog data-page={page}
     data-kind={scope?.kind} data-filter-id={scope?.id} data-index-url={sitePath("/es/shop/catalogo.json")}>
     <aside class="nayiru-catalog-sidebar">
-      <div class="nayiru-catalog-categories">
-        <h2>Categorías</h2>
+      <div class="nayiru-catalog-categories" tabindex="0" role="region" aria-labelledby="catalog-categories">
+        <h2 id="catalog-categories">Categorías</h2>
         <CatalogCategories filters={filters} active={scope} />
       </div>
     </aside>
