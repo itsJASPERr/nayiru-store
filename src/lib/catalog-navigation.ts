@@ -36,12 +36,21 @@ export function matchesCatalogScope(item: ReturnType<typeof catalogFacets>, scop
   }
 }
 
-export function catalogReturnLink(referrer: string, origin: string) {
-  if (!referrer) return undefined;
-  const url = new URL(referrer);
+export function catalogReturnPath(value: string | null, origin: string) {
+  if (!value) return undefined;
+  let url: URL;
+  try {
+    url = new URL(value, origin);
+  } catch {
+    return undefined;
+  }
   const shop = sitePath("/es/shop/");
   if (url.origin !== origin || !url.pathname.startsWith(shop)) return undefined;
   const route = url.pathname.slice(shop.length);
   if (!/^(?:(?:categoria|coleccion|etiqueta)\/[^/]+\/)?(?:pagina\/[1-9]\d*\/)?$/.test(route)) return undefined;
-  return url.pathname + url.search + "#catalogo";
+  return url.pathname + url.search;
+}
+
+export function catalogProductHref(product: string, catalog: string) {
+  return product + "?" + new URLSearchParams({ desde: catalog });
 }

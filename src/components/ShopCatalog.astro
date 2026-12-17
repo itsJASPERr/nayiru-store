@@ -92,7 +92,7 @@ const pageHref = (n: number) => sitePath(catalogPagePath(n, scope)) + "#catalogo
             : "Precios en pesos argentinos. Confirma el precio y la disponibilidad por WhatsApp."}
         </p>
       )}
-      <ProductGrid items={catalogPageItems(items, page)} filterable />
+      <ProductGrid items={catalogPageItems(items, page)} filterable catalogPath={sitePath(catalogPagePath(page, scope))} />
       <template data-product-template><ProductCard /></template>
       <p class="nayiru-preview-note" data-catalog-error role="status" hidden>No pudimos cargar los resultados. Volvé a intentar.</p>
       <div class="nayiru-empty" data-empty-state hidden={items.length > 0}>

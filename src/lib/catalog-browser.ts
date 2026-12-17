@@ -1,5 +1,5 @@
 import type { CatalogSearchEntry } from "./catalog-card";
-import { matchesCatalogScope, normalizeCatalogText, type CatalogScope } from "./catalog-navigation";
+import { catalogProductHref, matchesCatalogScope, normalizeCatalogText, type CatalogScope } from "./catalog-navigation";
 import { catalogPageCount, catalogPageItems, catalogPagePath, catalogResultLabel } from "./catalog-pagination";
 import { sitePath } from "./site";
 
@@ -17,11 +17,11 @@ function pageUrl(page: number, scope: CatalogScope | undefined, text: string, or
   return url;
 }
 
-function productNode(template: HTMLTemplateElement, item: CatalogSearchEntry) {
+function productNode(template: HTMLTemplateElement, item: CatalogSearchEntry, catalogPath: string) {
   const fragment = template.content.cloneNode(true) as DocumentFragment;
   const card = fragment.querySelector<HTMLAnchorElement>("a")!;
   const image = card.querySelector("img")!;
-  card.href = item.href;
+  card.href = catalogProductHref(item.href, catalogPath);
   if (item.image) {
     image.src = item.image;
     image.hidden = false;
@@ -110,7 +110,9 @@ export async function initCatalog() {
       return;
     }
 
-    grid.replaceChildren(...catalogPageItems(matches, page).map((item) => productNode(template, item)));
+    const current = pageUrl(page, scope, text, order);
+    const catalogPath = current.pathname + current.search;
+    grid.replaceChildren(...catalogPageItems(matches, page).map((item) => productNode(template, item, catalogPath)));
     grid.hidden = matches.length === 0;
     empty.hidden = matches.length !== 0;
     count.textContent = catalogResultLabel(matches.length, page, text);

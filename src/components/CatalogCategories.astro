@@ -30,15 +30,18 @@ const current = (filter: CatalogScope) => active?.kind === filter.kind && active
       </a>
     ))}
   </nav>
-  {links.filter(({ entries }) => entries.length > 0).map(({ label, entries }) => (
-    <details class="nayiru-filter-details" open={!compact && entries.some(current)}>
-      <summary>{label}</summary>
-      <nav class="nayiru-filter-nav" aria-label={label}>
-        {entries.map((filter) => (
-          <a data-catalog-filter data-kind={filter.kind} data-filter-id={filter.id} data-pages={catalogPageCount(filter.count)}
-            href={href(filter)} aria-current={current(filter)}>{filter.label}</a>
-        ))}
-      </nav>
-    </details>
-  ))}
+  {links.filter(({ entries }) => entries.length > 0).map(({ label, entries }) => {
+    const selected = entries.find(current);
+    return (
+      <details class="nayiru-filter-details" open={!compact && !!selected}>
+        <summary>{compact && selected ? `${label} · ${selected.label}` : label}</summary>
+        <nav class="nayiru-filter-nav" aria-label={label}>
+          {entries.map((filter) => (
+            <a data-catalog-filter data-kind={filter.kind} data-filter-id={filter.id} data-pages={catalogPageCount(filter.count)}
+              href={href(filter)} aria-current={current(filter)}>{filter.label}</a>
+          ))}
+        </nav>
+      </details>
+    );
+  })}
 </div>

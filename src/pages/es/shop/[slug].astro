@@ -101,9 +101,15 @@ const breadcrumb = {
     )}
   </div>
   <script>
-    import { catalogReturnLink } from "../../../lib/catalog-navigation";
+    import { catalogProductHref, catalogReturnPath } from "../../../lib/catalog-navigation";
     const back = document.querySelector<HTMLAnchorElement>("[data-back-to-catalog]");
-    const href = catalogReturnLink(document.referrer, location.origin);
-    if (back && href) back.href = href;
+    const from = new URLSearchParams(location.search).get("desde");
+    const catalogPath = catalogReturnPath(from, location.origin) ?? catalogReturnPath(document.referrer, location.origin);
+    if (back && catalogPath) {
+      back.href = catalogPath + "#catalogo";
+      for (const related of document.querySelectorAll<HTMLAnchorElement>(".nayiru-related .nayiru-card")) {
+        related.href = catalogProductHref(related.pathname, catalogPath);
+      }
+    }
   </script>
 </Storefront>

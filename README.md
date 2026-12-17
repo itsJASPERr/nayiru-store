@@ -15,6 +15,8 @@ Catálogo artesanal en español, generado con Astro. Las fichas y fotos pública
 
 Cada vista se publica con hasta 20 piezas por página. La búsqueda (`q`) y el orden (`sort`) viajan en la URL y se aplican en el navegador. Los enlaces anteriores con `?collection=` siguen abriendo la colección o categoría correspondiente.
 
+Los enlaces desde el catálogo pueden incluir `desde` con la vista de origen. **Volver a la tienda** usa esa vista, incluso al abrir una pieza relacionada. Los enlaces canónicos de las fichas y los que se comparten por WhatsApp usan la URL de producto de la tabla.
+
 ## Desarrollo
 
 Requiere Node.js 24.

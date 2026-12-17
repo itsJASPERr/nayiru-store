@@ -2,15 +2,21 @@
 import ProductCard from "./ProductCard.astro";
 import type { Product } from "../lib/catalog";
 import { catalogCard } from "../lib/catalog-card";
+import { catalogProductHref } from "../lib/catalog-navigation";
 
 interface Props {
   items: Product[];
   filterable?: boolean;
+  catalogPath?: string;
 }
 
-const { items, filterable = false } = Astro.props;
+const { items, filterable = false, catalogPath } = Astro.props;
+const cards = items.map((item) => {
+  const card = catalogCard(item);
+  return catalogPath ? { ...card, href: catalogProductHref(card.href, catalogPath) } : card;
+});
 ---
 
 <ul class="nayiru-grid" data-product-grid={filterable ? "" : undefined}>
-  {items.map((item) => <ProductCard card={catalogCard(item)} />)}
+  {cards.map((card) => <ProductCard {card} />)}
 </ul>
