@@ -1,6 +1,7 @@
 import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
+import { availabilityStates } from "./lib/availability";
 import { categoryIds } from "./lib/categories";
 
 const blankToUndefined = (value: unknown) => value === null || value === "" ? undefined : value;
@@ -15,7 +16,8 @@ const products = defineCollection({
     description: z.string().trim().min(1),
     story: z.preprocess(blankToUndefined, z.string().trim().min(1).optional()),
     price_ars: z.preprocess(blankToUndefined, z.number().int().nonnegative().optional()),
-    sold_out: z.boolean().default(false),
+    availability: z.preprocess(blankToUndefined, z.enum(availabilityStates).optional()),
+    sold_out: z.boolean().optional(),
     image: z.preprocess(blankToUndefined, z.string().regex(/^\/products\/[a-z0-9][a-z0-9._-]*\.(?:avif|jpe?g|png|webp)$/i).optional()),
     image_alt: z.preprocess(blankToUndefined, z.string().trim().min(1).optional()),
     tags: z.array(z.string()).default([]),

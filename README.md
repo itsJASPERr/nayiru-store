@@ -39,6 +39,7 @@ En desarrollo, abre `http://localhost:4321/`. El resultado de producción se esc
 2. Abre la rama `main` y selecciona **Piezas**. El editor toma los campos de [`.pages.yml`](.pages.yml). Cada ficha se guarda como un archivo JSON en [`content/products/`](content/products/) y las fotos se guardan en `media/products/`.
 3. Guarda como **Borrador** mientras preparas la ficha y cambia el estado a **Publicada** cuando esté lista. El primer producto publicado sustituye la selección de referencia editorial. El compilado incluye las fichas visibles y las fotos que utilizan.
 4. Conserva el identificador de URL de una pieza publicada para que siga funcionando su enlace. Las consultas usan el número configurado en [`src/lib/site.ts`](src/lib/site.ts).
+5. En **Disponibilidad**, elige **En stock**, **Sin stock** o **Disponible a pedido**. Las piezas publicadas sin una disponibilidad indicada aparecen como **Disponible a pedido**.
 
 ## GitHub Pages
 

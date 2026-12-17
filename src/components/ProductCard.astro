@@ -1,4 +1,5 @@
 ---
+import AvailabilityBadge from "./AvailabilityBadge.astro";
 import type { CatalogCard } from "../lib/catalog-card";
 
 interface Props { card?: CatalogCard; }
@@ -14,9 +15,9 @@ const { card } = Astro.props;
     <div class="nayiru-card-copy">
       <h3>{card?.title}</h3>
       <p class="nayiru-card-category">{card?.categoryLabel}</p>
+      <AvailabilityBadge availability={card?.availability} />
       <p class="nayiru-card-price" hidden={card?.price === undefined}>
         <span data-card-amount>{card?.price}</span>
-        <span class="nayiru-stock" hidden={!card?.soldOut}>Sin stock</span>
       </p>
       <span class="nayiru-card-link">Ver detalles</span>
     </div>

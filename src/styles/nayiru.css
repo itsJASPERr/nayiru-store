@@ -627,13 +627,32 @@
   font-size: 0.875rem;
   font-weight: 650;
 }
-.nayiru-stock {
-  padding: 0 var(--space-4);
+.nayiru-availability {
+  display: inline-block;
+  padding: 2px var(--space-8);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-small);
-  color: var(--color-muted);
+  border-radius: 999px;
   font-size: 0.75rem;
-  font-weight: 500;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.nayiru-availability[data-availability="in_stock"] {
+  background: #e8efe3;
+  border-color: #b6c8b2;
+  color: #2b5037;
+}
+
+.nayiru-availability[data-availability="sold_out"] {
+  background: #f4e6e0;
+  border-color: #dbbfb5;
+  color: #733c32;
+}
+
+.nayiru-availability[data-availability="on_request"] {
+  background: #f5ead0;
+  border-color: #d9c699;
+  color: #614a21;
 }
 .nayiru-card-link { font-size: 0.8125rem; margin-top: auto; padding-top: var(--space-4); }
 

@@ -1,7 +1,9 @@
 ---
 import type { GetStaticPaths } from "astro";
+import AvailabilityBadge from "../../../../../components/AvailabilityBadge.astro";
 import ProductGrid from "../../../../../components/ProductGrid.astro";
 import Storefront from "../../../../../layouts/Storefront.astro";
+import { availabilityDetails, productAvailability } from "../../../../../lib/availability";
 import { getCatalog, relatedProducts } from "../../../../../lib/catalog";
 import { catalogLabelId } from "../../../../../lib/catalog-navigation";
 import { catalogPagePath } from "../../../../../lib/catalog-pagination";
@@ -19,6 +21,7 @@ export const getStaticPaths = (async () => {
 
 const { item, related } = Astro.props;
 const editorial = item.state === "editorial";
+const availability = productAvailability(item);
 const hasDetails = item.story || item.origin || item.materials.length > 0 || item.tags.length > 0;
 const canonicalPath = productPath(item);
 const categoryPath = catalogPagePath(1, { kind: "categoria", id: item.category });
@@ -62,11 +65,11 @@ const breadcrumb = {
         {!editorial && (
           <p class="nayiru-product-price">
             {item.price_ars === undefined ? "Consultar precio" : formatPrice(item.price_ars)}
-            {item.sold_out && <span class="nayiru-stock">Sin stock</span>}
+            <AvailabilityBadge {availability} />
           </p>
         )}
         <a class="nayiru-button nayiru-button-search" href={whatsappHref({ title: item.title, path: canonicalPath })}>
-          {item.sold_out ? "Consultar reposición por WhatsApp" : "Consultar por WhatsApp"}
+          {availability ? availabilityDetails[availability].action : availabilityDetails.in_stock.action}
         </a>
         {hasDetails && (
           <section class="nayiru-product-story">

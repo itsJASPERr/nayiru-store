@@ -1,4 +1,5 @@
 import type { Product } from "./catalog";
+import { productAvailability, type Availability } from "./availability";
 import type { catalogFacets } from "./catalog-navigation";
 import { categoryInfo } from "./categories";
 import { formatPrice, productPath, sitePath } from "./site";
@@ -9,7 +10,7 @@ export interface CatalogCard {
   categoryLabel: string;
   image?: string;
   price?: string;
-  soldOut: boolean;
+  availability?: Availability;
 }
 
 export interface CatalogSearchEntry extends CatalogCard, ReturnType<typeof catalogFacets> {
@@ -25,6 +26,6 @@ export function catalogCard(item: Product): CatalogCard {
     price: item.state === "published"
       ? item.price_ars === undefined ? "Consultar precio" : formatPrice(item.price_ars)
       : undefined,
-    soldOut: item.sold_out,
+    availability: productAvailability(item),
   };
 }
