@@ -65,7 +65,7 @@ const breadcrumb = {
         {!editorial && (
           <p class="nayiru-product-price">
             {item.price_ars === undefined ? "Consultar precio" : formatPrice(item.price_ars)}
-            <AvailabilityBadge {availability} />
+            <AvailabilityBadge {availability} quantity={item.stock_quantity} />
           </p>
         )}
         <a class="nayiru-button nayiru-button-search" href={whatsappHref({ title: item.title, path: canonicalPath })}>

@@ -6,6 +6,7 @@
   "description": "Aretes colombianos en forma de gota. Mostacillas en verde oscuro y turquesa, con flecos largos de aros verde claro.",
   "origin": "Colombia",
   "price_ars": 36000,
+  "availability": "on_request",
   "materials": [
     "Mostacillas"
   ],

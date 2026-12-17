@@ -77,6 +77,12 @@ content:
             - { name: in_stock, label: En stock }
             - { name: sold_out, label: Sin stock }
             - { name: on_request, label: Disponible a pedido }
+      - name: stock_quantity
+        label: Unidades en stock
+        description: Opcional. La cantidad se muestra cuando la pieza está en stock.
+        type: number
+        options:
+          min: 1
       - name: image
         label: Fotografía
         type: image

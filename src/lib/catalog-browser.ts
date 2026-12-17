@@ -1,4 +1,4 @@
-import { availabilityDetails } from "./availability";
+import { availabilityLabel } from "./availability";
 import type { CatalogSearchEntry } from "./catalog-card";
 import { catalogProductHref, matchesCatalogScope, normalizeCatalogText, type CatalogScope } from "./catalog-navigation";
 import { catalogPageCount, catalogPageItems, catalogPagePath, catalogResultLabel } from "./catalog-pagination";
@@ -36,7 +36,7 @@ function productNode(template: HTMLTemplateElement, item: CatalogSearchEntry, ca
   const badge = card.querySelector<HTMLElement>(".nayiru-availability")!;
   if (item.availability) {
     badge.dataset.availability = item.availability;
-    badge.textContent = availabilityDetails[item.availability].label;
+    badge.textContent = availabilityLabel(item.availability, item.stockQuantity);
     badge.hidden = false;
   }
   return fragment;

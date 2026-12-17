@@ -17,6 +17,7 @@ const products = defineCollection({
     story: z.preprocess(blankToUndefined, z.string().trim().min(1).optional()),
     price_ars: z.preprocess(blankToUndefined, z.number().int().nonnegative().optional()),
     availability: z.preprocess(blankToUndefined, z.enum(availabilityStates).optional()),
+    stock_quantity: z.preprocess(blankToUndefined, z.number().int().positive().optional()),
     sold_out: z.boolean().optional(),
     image: z.preprocess(blankToUndefined, z.string().regex(/^\/products\/[a-z0-9][a-z0-9._-]*\.(?:avif|jpe?g|png|webp)$/i).optional()),
     image_alt: z.preprocess(blankToUndefined, z.string().trim().min(1).optional()),

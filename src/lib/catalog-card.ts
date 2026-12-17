@@ -11,6 +11,7 @@ export interface CatalogCard {
   image?: string;
   price?: string;
   availability?: Availability;
+  stockQuantity?: number;
 }
 
 export interface CatalogSearchEntry extends CatalogCard, ReturnType<typeof catalogFacets> {
@@ -18,6 +19,7 @@ export interface CatalogSearchEntry extends CatalogCard, ReturnType<typeof catal
 }
 
 export function catalogCard(item: Product): CatalogCard {
+  const availability = productAvailability(item);
   return {
     href: sitePath(productPath(item)),
     title: item.title,
@@ -26,6 +28,7 @@ export function catalogCard(item: Product): CatalogCard {
     price: item.state === "published"
       ? item.price_ars === undefined ? "Consultar precio" : formatPrice(item.price_ars)
       : undefined,
-    availability: productAvailability(item),
+    availability,
+    stockQuantity: availability === "in_stock" ? item.stock_quantity : undefined,
   };
 }

@@ -11,3 +11,9 @@ export function productAvailability(item: { state: string; availability?: Availa
   if (item.state !== "published") return undefined;
   return item.availability ?? (item.sold_out ? "sold_out" : "on_request");
 }
+
+export function availabilityLabel(availability: Availability, quantity?: number) {
+  const { label } = availabilityDetails[availability];
+  if (availability !== "in_stock" || quantity === undefined) return label;
+  return `${label} · ${quantity} ${quantity === 1 ? "unidad" : "unidades"}`;
+}
