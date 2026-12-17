@@ -5,6 +5,7 @@
   "category": "pulseras",
   "description": "Esta pulsera tiene formas y colores del arcoíris. Representa diversidad, alegría y esperanza. Los muchos colores simbolizan la unión de diferentes energías. Expresa belleza y armonía en la naturaleza.",
   "price_ars": 30000,
+  "availability": "on_request",
   "image": "/products/pulsera-arcoiris.webp",
   "image_alt": "Pulsera arcoíris",
   "position": 130

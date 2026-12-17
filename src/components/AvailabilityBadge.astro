@@ -1,0 +1,10 @@
+---
+import { availabilityLabel, type Availability } from "../lib/availability";
+
+interface Props { availability?: Availability; quantity?: number; }
+const { availability, quantity } = Astro.props;
+---
+
+<span class="nayiru-availability" data-availability={availability} hidden={!availability}>
+  {availability && availabilityLabel(availability, quantity)}
+</span>

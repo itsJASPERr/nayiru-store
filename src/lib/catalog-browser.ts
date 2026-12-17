@@ -1,3 +1,4 @@
+import { availabilityLabel } from "./availability";
 import type { CatalogSearchEntry } from "./catalog-card";
 import { catalogProductHref, matchesCatalogScope, normalizeCatalogText, type CatalogScope } from "./catalog-navigation";
 import { catalogPageCount, catalogPageItems, catalogPagePath, catalogResultLabel } from "./catalog-pagination";
@@ -32,7 +33,12 @@ function productNode(template: HTMLTemplateElement, item: CatalogSearchEntry, ca
   card.querySelector(".nayiru-card-category")!.textContent = item.categoryLabel;
   card.querySelector<HTMLElement>(".nayiru-card-price")!.hidden = item.price === undefined;
   card.querySelector("[data-card-amount]")!.textContent = item.price ?? "";
-  card.querySelector<HTMLElement>(".nayiru-stock")!.hidden = !item.soldOut;
+  const badge = card.querySelector<HTMLElement>(".nayiru-availability")!;
+  if (item.availability) {
+    badge.dataset.availability = item.availability;
+    badge.textContent = availabilityLabel(item.availability, item.stockQuantity);
+    badge.hidden = false;
+  }
   return fragment;
 }
 

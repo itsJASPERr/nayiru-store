@@ -5,6 +5,8 @@
   "category": "aretes",
   "description": "Flores de colores que nacen sobre la noche negra, celebrando la alegría y la diversidad de la naturaleza. Creación Propia de Nayiru",
   "price_ars": 20000,
+  "availability": "in_stock",
+  "stock_quantity": 1,
   "image": "/products/tubos-flores.webp",
   "image_alt": "Tubos flores",
   "position": 250

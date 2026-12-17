@@ -5,7 +5,7 @@
   "category": "aretes",
   "description": "Sus tonos azul profundo, verde vida y amarillo sol evocan la fuerza de la selva: agua que fluye, hojas que respiran, luz que atraviesa el bosque. Creación propia de Nayiru",
   "price_ars": 27000,
-  "sold_out": true,
+  "availability": "on_request",
   "image": "/products/aretes-mandala-selva.webp",
   "image_alt": "Aretes mandala selva",
   "position": 350

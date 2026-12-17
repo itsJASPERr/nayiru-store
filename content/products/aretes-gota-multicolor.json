@@ -6,6 +6,7 @@
   "description": "Aretes colombianos en forma de gota. Motivos geométricos en rojo, naranja, verde y azul, tejidos en mostacillas con flecos largos.",
   "origin": "Colombia",
   "price_ars": 36000,
+  "availability": "on_request",
   "materials": [
     "Mostacillas"
   ],
