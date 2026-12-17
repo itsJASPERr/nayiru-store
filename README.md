@@ -11,11 +11,13 @@ Catálogo artesanal en español, generado con Astro. Las fichas y fotos pública
 | Colección | `/es/shop/coleccion/joyeria/` |
 | Etiqueta o material | `/es/shop/etiqueta/mostacillas/` |
 | Página de una vista | `/es/shop/coleccion/joyeria/pagina/2/` |
-| Ficha de producto | `/es/shop/rape-samsara-20g/` |
+| Ficha de producto | `/es/shop/categoria/medicinas/rape-samsara-20g/` |
 
 Cada vista se publica con hasta 20 piezas por página. La búsqueda (`q`) y el orden (`sort`) viajan en la URL y se aplican en el navegador. Los enlaces anteriores con `?collection=` siguen abriendo la colección o categoría correspondiente.
 
 Los enlaces desde el catálogo pueden incluir `desde` con la vista de origen. **Volver a la tienda** usa esa vista, incluso al abrir una pieza relacionada. Los enlaces canónicos de las fichas y los que se comparten por WhatsApp usan la URL de producto de la tabla.
+
+Los enlaces anteriores con el identificador inmediatamente después de `/es/shop/` redirigen a la ficha dentro de su categoría.
 
 ## Desarrollo
 
