@@ -11,11 +11,11 @@ const { card } = Astro.props;
     <div class:list={["nayiru-card-photo", !card?.image && "nayiru-photo-missing"]}>
       <img src={card?.image} hidden={!card?.image} alt="" loading="lazy" decoding="async" />
       <span data-card-no-photo hidden={!!card?.image}>Sin fotografía</span>
+      <AvailabilityBadge availability={card?.availability} />
     </div>
     <div class="nayiru-card-copy">
       <h3>{card?.title}</h3>
       <p class="nayiru-card-category">{card?.categoryLabel}</p>
-      <AvailabilityBadge availability={card?.availability} />
       <p class="nayiru-card-price" hidden={card?.price === undefined}>
         <span data-card-amount>{card?.price}</span>
       </p>

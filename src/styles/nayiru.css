@@ -637,6 +637,15 @@
   line-height: 1.35;
 }
 
+.nayiru-card-photo .nayiru-availability {
+  position: absolute;
+  inset-block-start: var(--space-8);
+  inset-inline-start: var(--space-8);
+  z-index: 1;
+  max-inline-size: calc(100% - var(--space-16));
+  overflow-wrap: anywhere;
+}
+
 .nayiru-availability[data-availability="in_stock"] {
   background: #e8efe3;
   border-color: #b6c8b2;
