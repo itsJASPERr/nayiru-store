@@ -39,7 +39,8 @@ img { display: block; max-width: 100%; }
   outline-offset: var(--space-4);
 }
 
-#contenido:focus { outline: none; }
+#contenido:focus,
+#catalogo:focus { outline: none; }
 
 .nayiru-container {
   width: 100%;
